@@ -12,6 +12,7 @@
     "*://external-preview.redd.it/*",
     "*://preview.redd.it/*",
     "*://cf.preview.redd.it/*",
+    "*://media.redd.it/*",
     "*://www.reddit.com/*"
   ],
   "background": {

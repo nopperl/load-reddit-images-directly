@@ -64,6 +64,6 @@ browser.webRequest.onBeforeRequest.addListener(
 
 browser.webRequest.onBeforeSendHeaders.addListener(
   modifyAcceptHeader,
-  { urls: ['*://i.redd.it/*', '*://external-preview.redd.it/*', '*://preview.redd.it/*', '*://cf.preview.redd.it/*'] },
+  { urls: ['*://i.redd.it/*', '*://external-preview.redd.it/*', '*://preview.redd.it/*', '*://cf.preview.redd.it/*', '*://media.redd.it/*'] },
   ['blocking', 'requestHeaders']
 );
