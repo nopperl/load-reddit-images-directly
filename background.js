@@ -14,7 +14,15 @@ function redirect(details) {
 function redirectToOriginalImage(details) {
   if (redirectToOriginalImageEnabled) {
     var url = new URL(details.url);
-    url.hostname = "i.redd.it";
+    if (url.hostname === "media.redd.it") {
+      // media.redd.it paths do not exist on i.redd.it, the original image is the "M" variant instead
+      if (!url.pathname.startsWith("/v1/") || url.searchParams.get("v") === "M") {
+        return;
+      }
+      url.searchParams.set("v", "M");
+    } else {
+      url.hostname = "i.redd.it";
+    }
     return {redirectUrl: url.toString()};
   }
 }
@@ -58,7 +66,7 @@ browser.webRequest.onBeforeRequest.addListener(
 
 browser.webRequest.onBeforeRequest.addListener(
   redirectToOriginalImage,
-  { urls: ["*://preview.redd.it/*", '*://cf.preview.redd.it/*'], types: ["main_frame"] },
+  { urls: ["*://preview.redd.it/*", '*://cf.preview.redd.it/*', '*://media.redd.it/*'], types: ["main_frame"] },
   ["blocking"]
 );
 
